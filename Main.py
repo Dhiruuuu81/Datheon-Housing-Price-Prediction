@@ -1,8 +1,5 @@
-
-# ============================================================
 # TASK 2: HOUSE PRICE PREDICTION USING REGRESSION
 # OLS, RIDGE AND LASSO REGRESSION
-# ============================================================
 
 import os
 import warnings
@@ -22,10 +19,7 @@ from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.linear_model import LinearRegression, Ridge, Lasso
 from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
 
-
-# ============================================================
 # 1. PROJECT PATHS
-# ============================================================
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -34,10 +28,7 @@ CHARTS_DIR = os.path.join(BASE_DIR, "charts")
 
 os.makedirs(CHARTS_DIR, exist_ok=True)
 
-
-# ============================================================
 # 2. LOAD DATASET
-# ============================================================
 
 print("\n========== HOUSE PRICE PREDICTION ==========")
 
@@ -55,10 +46,7 @@ print(df.info())
 print("\nMissing Values:")
 print(df.isnull().sum())
 
-
-# ============================================================
 # 3. DATA CLEANING
-# ============================================================
 
 target = "median_house_value"
 
@@ -68,10 +56,7 @@ df = df.dropna(subset=[target]).copy()
 print("\nMissing Values After Target Cleaning:")
 print(df.isnull().sum())
 
-
-# ============================================================
 # 4. FEATURE ENGINEERING
-# ============================================================
 
 df["rooms_per_household"] = (
     df["total_rooms"] / df["households"].replace(0, np.nan)
@@ -94,10 +79,7 @@ df.replace([np.inf, -np.inf], np.nan, inplace=True)
 print("\nFeature Engineering Completed!")
 print(df.head())
 
-
-# ============================================================
 # 5. CORRELATION HEATMAP
-# ============================================================
 
 numeric_df = df.select_dtypes(include=np.number)
 
@@ -119,10 +101,7 @@ plt.savefig(
 
 plt.show()
 
-
-# ============================================================
 # 6. DEFINE FEATURES AND TARGET
-# ============================================================
 
 X = df.drop(columns=[target])
 y = df[target]
@@ -138,10 +117,7 @@ categorical_features = X.select_dtypes(
 print("\nNumeric Features:", numeric_features)
 print("\nCategorical Features:", categorical_features)
 
-
-# ============================================================
 # 7. TRAIN TEST SPLIT
-# ============================================================
 
 X_train, X_test, y_train, y_test = train_test_split(
     X,
@@ -153,10 +129,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 print("\nTraining Data:", X_train.shape)
 print("Testing Data:", X_test.shape)
 
-
-# ============================================================
 # 8. DATA PREPROCESSING
-# ============================================================
 
 numeric_transformer = Pipeline(
     steps=[
@@ -179,10 +152,7 @@ preprocessor = ColumnTransformer(
     ]
 )
 
-
-# ============================================================
 # 9. OLS REGRESSION
-# ============================================================
 
 ols_model = Pipeline(
     steps=[
@@ -195,10 +165,7 @@ ols_model.fit(X_train, y_train)
 
 ols_predictions = ols_model.predict(X_test)
 
-
-# ============================================================
 # 10. RIDGE REGRESSION WITH GRIDSEARCHCV
-# ============================================================
 
 ridge_pipeline = Pipeline(
     steps=[
@@ -227,10 +194,7 @@ ridge_predictions = best_ridge.predict(X_test)
 
 print("\nBest Ridge Alpha:", ridge_search.best_params_)
 
-
-# ============================================================
 # 11. LASSO REGRESSION WITH GRIDSEARCHCV
-# ============================================================
 
 lasso_pipeline = Pipeline(
     steps=[
@@ -255,10 +219,7 @@ lasso_predictions = best_lasso.predict(X_test)
 
 print("\nBest Lasso Alpha:", lasso_search.best_params_)
 
-
-# ============================================================
 # 12. MODEL EVALUATION
-# ============================================================
 
 models = {
     "OLS": ols_predictions,
@@ -294,10 +255,7 @@ for model_name, predictions in models.items():
     print("MAE:", round(mae, 2))
     print("R2 Score:", round(r2, 4))
 
-
-# ============================================================
 # 13. SAVE MODEL COMPARISON
-# ============================================================
 
 results_df = pd.DataFrame(results)
 
@@ -309,10 +267,7 @@ results_df.to_csv(
 print("\n========== MODEL COMPARISON ==========")
 print(results_df)
 
-
-# ============================================================
 # 14. PREDICTED VS ACTUAL GRAPH
-# ============================================================
 
 plt.figure(figsize=(9, 6))
 
@@ -347,10 +302,7 @@ plt.savefig(
 
 plt.show()
 
-
-# ============================================================
 # 15. RESIDUAL ANALYSIS
-# ============================================================
 
 plt.figure(figsize=(9, 6))
 
@@ -378,10 +330,7 @@ plt.savefig(
 
 plt.show()
 
-
-# ============================================================
 # 16. BEST MODEL
-# ============================================================
 
 best_model_name = results_df.loc[
     results_df["RMSE"].idxmin(), "Model"
