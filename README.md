@@ -36,13 +36,6 @@ The objective of this project is to predict median house values by applying and 
 - Seaborn
 - Scikit-learn
 
-# Results
-
-Model	RMSE	MAE	R2 Score
-OLS	69042.70159053105	49645.246069186505	0.6362284811785841
-Ridge	69050.37640741348	49651.93334191593	0.636147602681568
-Lasso	69046.07059805443	49648.22674511483	0.6361929791238727
-
 # Model Analysis
 
 - **Lasso** achieved the lowest RMSE (69,804) and MAE (50,478).
